@@ -3,7 +3,7 @@
 // =========================================================================
 const ARTIST_PLAYLISTS = [
   { name: 'Chloe Art', id: 'UUtoIqaAuvP6rWCvFOdxKVpA' },
-  { name: 'Jooni Art', id: 'UUjkGAyhG0Q6H4_gzdfTMg-g' },
+  { name: 'Joony Art', id: 'UUjkGAyhG0Q6H4_gzdfTMg-g' },
   { name: 'URArt', id: 'UU3hCdJZXe9k52K6FIzUBLeA' }
 ];
 
