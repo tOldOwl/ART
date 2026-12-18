@@ -87,6 +87,20 @@ h2 {
   display: flex;
   justify-content: center;
 }
+/* 1. Let the header grow if the text wraps */
+#wrapper > header,
+.hdr {
+    height: auto;
+    min-height: 50px;
+    padding: 12px 10px;
+}
+
+/* 2. Keep the h1 centered and prevent extra default margins */
+#wrapper > header h1,
+.hdr h1 {
+    margin: 0;
+    line-height: 1.1;
+}
 
 #wrapper > nav {
   flex-shrink: 0;
@@ -345,8 +359,8 @@ main::-webkit-scrollbar-thumb {
 #youtube-documentary-container .youtube-card-item img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;      /* Keeps thumbnail proportions clean as the card shrinks */
-  height: auto;              /* Replaces fixed 146px height so images scale smoothly */
+  aspect-ratio: 16 / 9;
+  height: auto;
   object-fit: cover;
   border-radius: 4px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
@@ -481,6 +495,12 @@ width: 100%;
 }
 }
 @media screen and (max-width: 600px) {
+	    #wrapper > header h1,
+    .hdr h1 {
+        font-size: 2.2rem;      /* Fits "Art is deaD" on one line */
+        letter-spacing: 0.1em;  /* Prevents horizontal overflow */
+    }
+}
 #wrapper > nav {
 padding: 10px;
 }

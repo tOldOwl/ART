@@ -84,9 +84,22 @@ async function loadLatestVideos() {
     videoFeed.innerHTML = '<p class="youtube-feed-message">Unable to load YouTube videos. Check the browser console.</p>';
   }
 }
+// =========================================================================
+// DOCUMENTARY SEARCH TOPICS
+// =========================================================================
+const DOCUMENTARY_QUERIES = [
+  "inspiraggio",
+  "famous painters documentary",
+  "impressionism art documentary",
+  "renaissance painting documentary",
+  "perspective art documentary",
+  "dutch golden age painting documentary",
+  "curious muse",
+  "masterpiece painting documentary"
+];
 
 // =========================================================================
-// LOAD DOCUMENTARY VIDEOS
+// LOAD DOCUMENTARY VIDEOS (STRICT CHANNEL DIVERSITY)
 // =========================================================================
 async function loadDocumentaries() {
   const docFeed = document.getElementById("youtube-documentary-container");
@@ -96,44 +109,77 @@ async function loadDocumentaries() {
   }
 
   docFeed.innerHTML = '<p class="youtube-feed-message">Loading documentaries...</p>';
-  const query = "painting art documentary";
+
+  // Pick 4 different queries per load
+  const shuffledQueries = [...DOCUMENTARY_QUERIES].sort(() => Math.random() - 0.5);
+  const selectedQueries = shuffledQueries.slice(0, 4);
 
   try {
-    const response = await fetch(WORKER_URL + "?q=" + encodeURIComponent(query));
-    if (!response.ok) {
-      throw new Error("Worker returned HTTP " + response.status);
+    const responses = await Promise.all(
+      selectedQueries.map(q => fetch(WORKER_URL + "?q=" + encodeURIComponent(q)))
+    );
+
+    let allVideos = [];
+
+    for (const response of responses) {
+      if (!response.ok) continue;
+      const data = await response.json();
+      if (data.error || !data.items) continue;
+
+      const batch = data.items
+        .filter(video => video.id && video.id.videoId)
+        .map(video => ({
+          artist: video.snippet.channelTitle,
+          title: video.snippet.title,
+          videoId: video.id.videoId,
+          publishedAt: video.snippet.publishedAt,
+          thumbnail:
+            video.snippet.thumbnails.high?.url ||
+            video.snippet.thumbnails.medium?.url ||
+            video.snippet.thumbnails.default?.url ||
+            ""
+        }));
+
+      allVideos.push(...batch);
     }
 
-    const data = await response.json();
-    if (data.error) {
-      throw new Error(data.error.message || JSON.stringify(data.error));
+    // Shuffle everything first so different channels have an equal chance
+    for (let i = allVideos.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [allVideos[i], allVideos[j]] = [allVideos[j], allVideos[i]];
     }
 
-    const videos = (data.items || [])
-      .filter(video => video.id && video.id.videoId)
-      .slice(0, 30)
-      .map(video => ({
-        artist: video.snippet.channelTitle,
-        title: video.snippet.title,
-        videoId: video.id.videoId,
-        publishedAt: video.snippet.publishedAt,
-        thumbnail:
-          video.snippet.thumbnails.high?.url ||
-          video.snippet.thumbnails.medium?.url ||
-          video.snippet.thumbnails.default?.url ||
-          ""
-      }));
+    // Enforce a strict cap: max 2 videos per channel, no duplicate videos
+    const MAX_PER_CHANNEL = 2;
+    const channelCounts = {};
+    const seenIds = new Set();
+    const diverseVideos = [];
 
-    console.log("Documentary videos loaded:", videos.length);
+    for (const video of allVideos) {
+      if (seenIds.has(video.videoId)) continue;
 
-    if (videos.length === 0) {
+      const channel = video.artist.toLowerCase().trim();
+      const count = channelCounts[channel] || 0;
+
+      if (count < MAX_PER_CHANNEL) {
+        seenIds.add(video.videoId);
+        channelCounts[channel] = count + 1;
+        diverseVideos.push(video);
+      }
+
+      if (diverseVideos.length >= 24) break;
+    }
+
+    console.log("Queries:", selectedQueries, "| Diverse videos:", diverseVideos.length);
+
+    if (diverseVideos.length === 0) {
       docFeed.innerHTML = '<p class="youtube-feed-message">No documentary videos were found.</p>';
       return;
     }
 
     docFeed.innerHTML = '';
 
-    for (const video of videos) {
+    for (const video of diverseVideos) {
       docFeed.appendChild(createVideoCard(video, true));
     }
 
