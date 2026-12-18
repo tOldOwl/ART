@@ -489,55 +489,57 @@ main::-webkit-scrollbar-thumb {
    8. MEDIA QUERIES
 ========================================================================== */
 @media only screen and (max-width: 768px) {
-.col-25,
-.col-50 {
-width: 100%;
+  .col-25,
+  .col-50 {
+    width: 100%;
+  }
 }
-}
+
 @media screen and (max-width: 600px) {
-	    #wrapper > header h1,
-    .hdr h1 {
-        font-size: 2.2rem;      /* Fits "Art is deaD" on one line */
-        letter-spacing: 0.1em;  /* Prevents horizontal overflow */
-    }
+  #wrapper > header h1,
+  .hdr h1 {
+    font-size: 2.2rem;      /* Fits "Art is deaD" on one line */
+    letter-spacing: 0.1em;  /* Prevents horizontal overflow */
+  }
+  #wrapper > nav {
+    padding: 10px;
+  }
+  .hamburger {
+    display: inline-block;
+    font-size: 26px;
+    color: #333;
+    cursor: pointer;
+    user-select: none;
+  }
+  #wrapper > nav > ul {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #999;
+  }
+  #wrapper > nav > .menu-toggle:checked ~ ul {
+    display: flex;
+  }
+  #wrapper > main.container {
+    grid-template-columns: 1fr;
+  }
+  #wrapper > main.container .frame {
+    width: 85%;
+    height: auto;
+  }
+  #youtube-video-container .youtube-card-item,
+  #youtube-documentary-container .youtube-card-item,
+  .video-feed-row .youtube-card-item {
+    flex-basis: 240px;
+    width: 240px;
+    min-width: 240px;
+  }
+  .youtube-scroll-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
 }
-#wrapper > nav {
-padding: 10px;
-}
-.hamburger {
-display: inline-block;
-font-size: 26px;
-color: #333;
-cursor: pointer;
-user-select: none;
-}
-#wrapper > nav > ul {
-display: none;
-flex-direction: column;
-gap: 12px;
-margin-top: 10px;
-padding-top: 10px;
-border-top: 1px solid #999;
-}
-#wrapper > nav > .menu-toggle:checked ~ ul {
-display: flex;
-}
-#wrapper > main.container {
-grid-template-columns: 1fr;
-}
-#wrapper > main.container .frame {
-width: 85%;
-}
-#youtube-video-container .youtube-card-item,
-#youtube-documentary-container .youtube-card-item,
-.video-feed-row .youtube-card-item {
-flex-basis: 240px;
-width: 240px;
-min-width: 240px;
-}
-.youtube-scroll-arrow {
-width: 36px;
-height: 36px;
-font-size: 20px;
-}
-}
+
