@@ -68,13 +68,14 @@
 /* ==========================================================================
    GALLERY FRAMES (PORTRAIT, LANDSCAPE, SQUARE)
    ========================================================================== */
-/* Portrait frames: fixed height, border hugs image width */
+/* 1. Portrait: height = 30vh (matches horzt width) */
 .frame {
   display: block;
   width: fit-content;
-  height: 28vh;
+  height: 30vh;
   max-width: 100%;
   margin: 0 auto;
+  justify-self: center;
   box-sizing: border-box;
   border: 1px solid #333;
   padding: 5px;
@@ -87,9 +88,9 @@
   display: block;
 }
 
-/* Landscape frames: fixed width, border hugs image height */
+/* 2. Landscape: width = 30vh (matches portrait height) */
 .frame.horzt {
-  width: 34vh;
+  width: 30vh;
   height: auto;
   max-width: 100%;
 }
@@ -99,7 +100,7 @@
   height: auto;
 }
 
-/* Square frames */
+/* 3. Square: middle size (25vh x 25vh) */
 .frame.square {
   width: 25vh;
   height: auto;
